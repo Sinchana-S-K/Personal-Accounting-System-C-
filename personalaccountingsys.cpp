@@ -1,0 +1,445 @@
+#include<iostream>
+#include<string.h>
+using namespace std;
+
+//to store information of a single account
+class account 
+{
+    float salary;
+    char name[20];
+    int id;
+    float balance;
+    float bonus;
+    public:
+        float get_acc_info(void);
+        char* get_name(void);
+        int get_id(void);
+        void display(void);
+        void add();
+        void sub();
+        void sal();
+        void add_bonus(float bonusamt = 100); 
+        friend void display_all_acc(account acc[], int count)
+        {
+            cout<<"All the created accounts are: \n";
+            int i=0;
+            if (count==0)
+            {
+                cout<<"No accounts have been created";
+            }
+            while(i<count)
+            {
+                cout<<acc[i].id<<" - "<<acc[i].name<<endl;
+                i++;
+            }
+        }
+};
+void check_str(int &var)
+{
+    while(cin.fail())
+    {
+        cout<<"Please enter a numeric value: ";
+        cin.clear();
+        cin.ignore();
+        cin>>var;
+    }
+}
+//to get input of each account 
+float account::get_acc_info(void)
+{
+    cout<<"\nEnter your name: ";
+    cin.ignore();
+    cin.getline(name, 20);
+    cout<<"Enter your id(Enter in the format of xxx i.e. three digit number): ";
+    cin>>id;
+    while(cin.fail())
+    {
+        cout<<"Please enter a numeric value: ";
+        cin.clear();
+        cin.ignore();
+        cin>>id;
+    }
+    while(id<100 || id>999)
+    {
+        cout<<"Invalid id. Please enter a valid id in the format of xxx: ";
+        cin>>id;
+        while(cin.fail())
+        {
+            cout<<"Please enter a numeric value: ";
+            cin.clear();
+            cin.ignore();
+            cin>>id;
+        }
+    }
+    cout<<"Enter your current balance: ";
+    cin>>balance;
+    while(cin.fail())
+    {
+        cout<<"Please enter a numeric value: ";
+        cin.clear();
+        cin.ignore();
+        cin>>balance;
+    }
+    while(balance<0)
+    {
+        cout<<"Balance cannot be a negative number, please enter a valid balance: ";
+        cin>>balance;
+        while(cin.fail())
+        {
+            cout<<"Please enter a numeric value: ";
+            cin.clear();
+            cin.ignore();
+            cin>>balance;
+        }
+    }
+    cout<<"Enter your salary: ";
+    cin>>salary;
+    while(cin.fail())
+    {
+        cout<<"Please enter a numeric value: ";
+        cin.clear();
+        cin.ignore();
+        cin>>salary;
+    }
+    while(salary<0)
+    {
+        cout<<"Salary cannot be a negavtive number, please enter a valid salary: ";
+        cin>>salary;
+        while(cin.fail())
+        {
+            cout<<"Please enter a numeric value: ";
+            cin.clear();
+            cin.ignore();
+            cin>>salary;
+        }
+    }
+    return balance;
+}
+
+//to get name 
+char* account::get_name(void)
+{
+    return name;
+}
+int account::get_id(void)
+{
+    return id;
+}
+
+//displays account information
+void account::display(void)
+{
+    cout<<"-------------------------------\n";
+    cout<<"Name: "<<name;
+    cout<<"\nId: "<<id;
+    cout<<"\nCurrent balance: "<<balance;
+    cout<<"\nSalary: "<<salary;
+    cout<<"\n-------------------------------";
+}
+
+//to deposit
+void account::add()
+{
+    float amt;
+    cout<<"Enter amount to deposit: ";
+    cin>>amt;
+    while(cin.fail())
+    {
+        cout<<"Please enter a numeric value: ";
+        cin.clear();
+        cin.ignore();
+        cin>>amt;
+    }
+    balance=balance+amt;
+    cout<<"Current balance: "<<balance;
+}
+
+//to withdraw
+void account::sub()
+{
+    float amt;
+    cout<<"\nEnter amount to withdraw: ";
+    cin>>amt;
+    while(cin.fail())
+    {
+        cout<<"Please enter a numeric value: ";
+        cin.clear();
+        cin.ignore();
+        cin>>id;
+    }
+    while(amt>balance)
+    {
+        cout<<"There is not enough money in your account. Please enter another amount: ";
+        cin>>amt;
+        while(cin.fail())
+        {
+            cout<<"Please enter a numeric value: ";
+            cin.clear();
+            cin.ignore();
+            cin>>amt;
+        }
+    }
+    balance=balance-amt;
+    cout<<"Current balance: "<<balance;
+}
+void account::add_bonus(float bonusamt) 
+{
+    salary=salary+bonusamt;
+    cout <<"Current salary: "<< salary;
+}
+
+
+void account::sal()
+{
+    balance=balance+salary;
+    cout<<"Current balance: "<<balance;
+}
+
+int main()
+{
+    account obj[100]; 
+    int choice; // choice of what function to perform within the account
+    int acc_choice; //choice to add a new account or work with an existing one
+    int acc_num; //account number user wants to work with
+    int obj_arr=-1; //object array number that user wants to work with
+    int count=0; //to count number of accounts created
+    cout<<"------------------------------------------------------\n";
+    cout<<"     Welcome to the personal accounting system! \n";
+    cout<<"------------------------------------------------------\n";
+    cout<<"You can create up to 100 accounts. \n";
+    cout<<"You can start creating accounts and identify them with their respective account ids. \n";
+    cout<<"Choose the function you want to perform \n";
+    beg:
+    for(int i=0; i<100; i++)
+    {
+        cout<<"\nEnter 1 if you want to add an account. \nEnter 2 if you want to work with an account\nEnter 3 to display all existing accounts \nEnter -1 to exit program: \n";
+        cin>>acc_choice;
+        while(cin.fail())
+        {
+            cout<<"Please enter a numeric value: ";
+            cin.clear();
+            cin.ignore();
+            cin>>acc_choice;
+        }
+        while(acc_choice!=1 && acc_choice!=2 && acc_choice!=-1 && acc_choice!=3)
+        {
+            cout<<"Invalid input. Enter again: ";
+            cin>>acc_choice;
+            while(cin.fail())
+            {
+                cout<<"Please enter a numeric value: ";
+                cin.clear();
+                cin.ignore();
+                cin>>acc_choice;
+            }
+        }
+        if(acc_choice==1)
+        {
+            cin.ignore();
+            obj[i].get_acc_info();
+            for (int j=0; j<count; j++)
+            {
+                while(obj[i].get_id()==obj[j].get_id())
+                {
+                    if(i!=j)
+                    {
+                        cout<<"Account id already exists. Please enter a different id: ";
+                        cin.ignore();
+                        obj[i].get_acc_info();
+                        j=0; //reset j to check all accounts again
+                    }
+                    else
+                    {
+                        break; //id is unique, break the loop
+                    }
+                }
+            }
+                cout<<"Account created successfully. \n";
+                count++;
+                continue;
+        }
+        else if(acc_choice==2) 
+        {
+            if(count==0)
+            {
+                cout<<"No accounts created yet";
+                continue;
+            }
+            else
+            break;
+        }
+        
+        else if(acc_choice==-1)
+        {
+            cout<<"Exiting program. \n";
+            return 0;
+        }
+        else if(acc_choice==3)
+        {
+            if (count>0)
+            display_all_acc(obj, count);
+            else
+            cout<<"No accounts created yet";
+        }
+        else
+        {
+            cout<<"";
+        }
+        
+    }
+    char name[20];
+    cout<<"\nEnter the account number you want to work with: ";
+    cin>>acc_num;
+    while(cin.fail())
+    {
+        cout<<"Please enter a numeric value: ";
+        cin.clear();
+        cin.ignore();
+        cin>>acc_num;
+    }
+    while(acc_num<100 || acc_num>999)
+    {
+        cout<<"Invalid account number, please enter a valid account number in the format of xxx: ";
+        cin>>acc_num;
+        while(cin.fail())
+        {
+            cout<<"Please enter a numeric value: ";
+            cin.clear();
+            cin.ignore();
+            cin>>acc_choice;
+        }
+    }
+    while (true)
+    {
+        for(int i=0; i<count; i++)
+        {
+            if(obj[i].get_id()==acc_num)
+            {
+                cout<<"\nAccount found. \n";
+                obj_arr=i;
+                break;
+            }
+        }
+        if(obj_arr != -1)
+        {
+            break; 
+        }
+        if (obj_arr == -1)
+        {
+            cout<<"Invalid account number, please enter a valid account number: ";
+            cout<<"\nThe available account numbers are: \n";
+            cout<<"+-----+\n";
+            for(int i=0; i<count; i++)
+            {
+                int accid=obj[i].get_id();
+                cout<<"| "<<accid<<" |\n";
+            }
+            cout<<"+-----+\n";
+            cin>>acc_num;
+            while(cin.fail())
+            {
+                cout<<"Please enter a numeric value: ";
+                cin.clear();
+                cin.ignore();
+                cin>>acc_num;
+            }
+            while(acc_num<100 || acc_num>999)
+            {
+                cout<<"Invalid account number, please enter a valid account number in the format of xxx: ";
+                cin>>acc_num;
+                while(cin.fail())
+                {
+                    cout<<"Please enter a numeric value: ";
+                    cin.clear();
+                    cin.ignore();
+                    cin>>acc_num;
+                }
+            }
+        }
+    }
+
+    strcpy(name, obj[obj_arr].get_name());
+    cout<<"\nWelcome to your personal accounting system, "<<name<<"! \nEnter a valid number to perform the corresponding function\n";
+    cout<<"+-------------------------------+";
+    cout<<"\n|1. Display your information    |";
+    cout<<"\n|2. Record income               |";
+    cout<<"\n|3. Record expense              |";
+    cout<<"\n|4. Record salary               |";
+    cout<<"\n|5. Add bonus                   |\n";
+    cout<<"+-------------------------------+\n";
+    cin>>choice;
+    while(cin.fail())
+    {
+        cout<<"Please enter a numeric value: ";
+        cin.clear();
+        cin.ignore();
+        cin>>choice;
+    }
+    
+    while(choice!=0)
+    {
+        switch(choice)
+        {
+            case 1: obj[obj_arr].display();
+            break;
+            case 2: obj[obj_arr].add();
+            break;
+            case 3: obj[obj_arr].sub();
+            break;
+            case 4: obj[obj_arr].sal();
+            break;
+            case 5: 
+            {
+                int bonuschoice;
+                cout << "\nEnter 1 to add custom bonus, else default will be 100: ";
+                cin >> bonuschoice;
+                while(cin.fail())
+                {
+                    cout<<"Please enter a numeric value: ";
+                    cin.clear();
+                    cin.ignore();
+                    cin>>bonuschoice;
+                }
+                if (bonuschoice == 1) 
+                {
+                    float bonus;
+                    cout << "Enter bonus amount: ";
+                    cin >> bonus;
+                    while(cin.fail())
+                    {
+                        cout<<"Please enter a numeric value: ";
+                        cin.clear();
+                        cin.ignore();
+                        cin>>bonus;
+                    }
+                    obj[obj_arr].add_bonus(bonus);
+                } 
+                else 
+                {
+                    obj[obj_arr].add_bonus(); 
+                }
+                
+                break;
+            }
+            default: cout<<"\nInvalid input";
+            break;
+        }
+    
+        cout<<"\nEnter your choice (0 to exit program and -1 to exit account): ";
+        cin>>choice;
+        while(cin.fail())
+        {
+            cout<<"Please enter a numeric value: ";
+            cin.clear();
+            cin.ignore();
+            cin>>choice;
+        }
+        if (choice==-1)
+        {
+            cout<<"Exiting account for "<<name<<". \n";
+            goto beg;
+        }
+    }
+
+    return 0;
+}
